@@ -27,6 +27,7 @@
     {t: 'Pondok Pesantren Al-Istiqomah', f: [yn('santri', 'Mendaftar sebagai santri Pon-Pes Al-Istiqomah?')]},
     {t: 'Data TPQ/Madin/Ponpes Sebelumnya', show: d => d.santri === 'Iya', f: [f('tpq', 'Nama TPQ/Madin/Ponpes sebelumnya'), f('tpq_stat', 'Nomor statistik TPQ/Madin/Ponpes', 'n', 0, 1), f('tpq_alamat', 'Alamat TPQ/Madin/Ponpes sebelumnya (desa, kecamatan, kabupaten)')]},
     {t: 'Riwayat Kesehatan', f: [yn('asma', 'Riwayat penyakit asma?'), yn('jantung', 'Riwayat penyakit jantung?'), yn('operasi', 'Pernah menjalani operasi?'), f('penyakit', 'Penyakit khusus (kosongkan jika tidak ada)', 'x', 0, 1), f('alergi', 'Alergi (kosongkan jika tidak ada)', 'x', 0, 1)]},
+    {t: 'Unggah Berkas (PDF atau foto, maks. 5 MB per berkas)', f: [f('akta', 'Akta kelahiran', 'f'), f('kk', 'Kartu Keluarga (KK)', 'f'), f('ijazah', 'Ijazah / SKL terakhir (jika sudah ada)', 'f', 0, 1), f('ktp_ortu', 'KTP orang tua (jika ada)', 'f', 0, 1), f('kartu_bantuan', 'Kartu Sakti / Kartu Bantuan KIP-PKH-KKS (jika ada)', 'f', 0, 1)]},
     {t: 'Pernyataan & Persetujuan', f: [f('setuju', 'SETUJU – Saya bertanggung jawab bahwa data yang saya kirim adalah benar dan berlaku di muka hukum dan peraturan yang ada!', 'c')]}
   ]};
 })();

@@ -15,6 +15,7 @@
     {t: 'Informasi Pendaftaran', f: [f('email', 'Email address', 'e'), f('jenis', 'Jenis pendaftaran', 'r', ['Siswa baru', 'Pindahan'])]},
     {t: 'Identitas Calon Siswa', f: [f('nama', 'Nama lengkap'), f('tempat_lahir', 'Tempat lahir'), f('tgl_lahir', 'Tanggal lahir', 'd'), f('jk', 'Jenis kelamin', 'r', ['Laki-laki', 'Perempuan']), f('nik', 'NIK', 'n', 16), f('nama_asal', 'Nama sekolah/TK asal', 't', 0, 1), f('alamat', 'Alamat lengkap'), f('hp', 'Nomor HP', 'p')]},
     {t: 'Data Orang Tua', f: [f('no_kk', 'Nomor Kartu Keluarga (KK)', 'n', 16), f('ayah', 'Nama ayah'), f('ibu', 'Nama ibu'), f('kerja_ayah', 'Pekerjaan ayah', 's', JOB), f('kerja_ibu', 'Pekerjaan ibu', 's', JOB)]},
+    {t: 'Unggah Berkas (PDF atau foto, maks. 5 MB per berkas)', f: [f('akta', 'Akta kelahiran', 'f'), f('kk', 'Kartu Keluarga (KK)', 'f'), f('ijazah', 'Ijazah / SKL terakhir (jika sudah ada)', 'f', 0, 1), f('ktp_ortu', 'KTP orang tua (jika ada)', 'f', 0, 1), f('kartu_bantuan', 'Kartu Sakti / Kartu Bantuan KIP-PKH-KKS (jika ada)', 'f', 0, 1)]},
     {t: 'Pernyataan & Persetujuan', f: [f('setuju', 'SETUJU – Saya bertanggung jawab bahwa data yang saya kirim adalah benar dan berlaku di muka hukum dan peraturan yang ada!', 'c')]}
   ]};
 })();
