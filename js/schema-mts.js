@@ -1,7 +1,7 @@
 /* Skema form. Kolom di spreadsheet = nama field (k). Tambah/ubah field cukup di sini. */
 (function () {
   const Y = ['Iya', 'Tidak'], N = n => Array.from({length: n}, (_, i) => String(i + 1));
-  // f(key, label, tipe, opsi, opsional) tipe: t teks, e email, d tanggal, n angka(opsi=jumlah digit), p telp, s pilihan, r radio, x area, f file, c centang
+  // f(key, label, tipe, opsi, opsional) tipe: t teks, e email, d tanggal, n angka(opsi=jumlah digit), p telp, s pilihan, r radio, x area, c centang
   const f = (k, l, t, o, opt) => ({k, l, t: t || 't', o, opt}), yn = (k, l) => f(k, l, 'r', Y);
   const JOB = ['Tidak Bekerja','Pensiunan','PNS','TNI/Polisi','Guru/Dosen','Pegawai Swasta','Wiraswasta','Pengacara/Jaksa/Hakim/Notaris','Seniman/Pelukis/Artis/Sejenis','Dokter/Bidan/Perawat','Pilot/Pramugara','Pedagang','Petani/Peternak','Nelayan','Buruh (Tani/Pabrik/Bangunan)','Sopir/Masinis/Kondektur','Politikus','Lainnya'];
   const EDU = ['SD/Sederajat','SMP/Sederajat','SMA/Sederajat','D1','D2','D3','D4/S1','S2','S3','Tidak Bersekolah'];
@@ -17,7 +17,7 @@
     {t: 'Alamat & Tempat Tinggal Siswa', f: [f('tinggal', 'Status tempat tinggal siswa', 's', ['Tinggal dengan orang tua', 'Tinggal dengan wali', 'Tinggal dengan saudara/kerabat', 'Kost/kontrak']), f('alamat', 'Alamat tempat tinggal (dusun, RT/RW atau nama jalan; jangan tulis desa/kecamatan/kabupaten)'), f('desa', 'Desa'), f('kec', 'Kecamatan'), f('kab', 'Kabupaten'), f('prov', 'Provinsi'), f('kodepos', 'Kode pos', 'n', 0), f('hp', 'Nomor HP (yang bisa dihubungi)', 'p'), yn('bansos', 'Memiliki kartu bantuan sosial KIP/PKH/KKS?')]},
     {t: 'Identitas Bantuan Sosial', show: d => d.bansos === 'Iya', f: [f('no_kip', 'Nomor KIP (jika memiliki)', 't', 0, 1), f('no_pkh', 'Nomor kartu PKH (jika memiliki)', 't', 0, 1), f('no_kks', 'Nomor kartu KKS/KPS (jika memiliki)', 't', 0, 1)]},
     {t: 'Prestasi Siswa', f: [yn('juara', 'Pernahkah mendapatkan juara lomba?')]},
-    {t: 'Detail Prestasi Lomba (pilih tingkat tertinggi)', show: d => d.juara === 'Iya', f: [f('lomba', 'Nama kompetisi/lomba/event'), f('tingkat', 'Tingkat prestasi', 's', ['Kecamatan', 'Kabupaten', 'Provinsi', 'Nasional']), f('peringkat', 'Juara', 's', ['Juara 1', 'Juara 2', 'Juara 3', 'Harapan 1', 'Harapan 2', 'Harapan 3']), f('waktu_lomba', 'Waktu'), f('sertifikat', 'Upload sertifikat/piagam (PDF atau gambar)', 'f')]},
+    {t: 'Detail Prestasi Lomba (pilih tingkat tertinggi)', show: d => d.juara === 'Iya', f: [f('lomba', 'Nama kompetisi/lomba/event'), f('tingkat', 'Tingkat prestasi', 's', ['Kecamatan', 'Kabupaten', 'Provinsi', 'Nasional']), f('peringkat', 'Juara', 's', ['Juara 1', 'Juara 2', 'Juara 3', 'Harapan 1', 'Harapan 2', 'Harapan 3']), f('waktu_lomba', 'Waktu')]},
     {t: 'Data Keluarga & Ayah', f: [f('rumah', 'Status rumah yang dimiliki', 's', ['Milik sendiri', 'Rumah orang tua', 'Rumah saudara/kerabat', 'Rumah dinas', 'Sewa/kontrak', 'Lainnya']), f('no_kk', 'Nomor Kartu Keluarga (KK)', 'n', 16), f('kepala_kk', 'Nama kepala keluarga'), f('ayah', 'Nama ayah kandung'), f('status_ayah', 'Status ayah kandung', 'r', HID)]},
     {t: 'Identitas Ayah Kandung', show: alive('status_ayah'), f: P('ayah', 'ayah')},
     {t: 'Data Ibu Kandung', f: [f('ibu', 'Nama ibu kandung'), f('status_ibu', 'Status ibu kandung', 'r', HID)]},
@@ -27,7 +27,6 @@
     {t: 'Pondok Pesantren Al-Istiqomah', f: [yn('santri', 'Mendaftar sebagai santri Pon-Pes Al-Istiqomah?')]},
     {t: 'Data TPQ/Madin/Ponpes Sebelumnya', show: d => d.santri === 'Iya', f: [f('tpq', 'Nama TPQ/Madin/Ponpes sebelumnya'), f('tpq_stat', 'Nomor statistik TPQ/Madin/Ponpes', 'n', 0, 1), f('tpq_alamat', 'Alamat TPQ/Madin/Ponpes sebelumnya (desa, kecamatan, kabupaten)')]},
     {t: 'Riwayat Kesehatan', f: [yn('asma', 'Riwayat penyakit asma?'), yn('jantung', 'Riwayat penyakit jantung?'), yn('operasi', 'Pernah menjalani operasi?'), f('penyakit', 'Penyakit khusus (kosongkan jika tidak ada)', 'x', 0, 1), f('alergi', 'Alergi (kosongkan jika tidak ada)', 'x', 0, 1)]},
-    {t: 'Unggah Berkas (PDF atau foto, maks. 5 MB per berkas)', f: [f('akta', 'Akta kelahiran', 'f'), f('kk', 'Kartu Keluarga (KK)', 'f'), f('ijazah', 'Ijazah / SKL terakhir (jika sudah ada)', 'f', 0, 1), f('ktp_ortu', 'KTP orang tua (jika ada)', 'f', 0, 1), f('kartu_bantuan', 'Kartu Sakti / Kartu Bantuan KIP-PKH-KKS (jika ada)', 'f', 0, 1)]},
     {t: 'Pernyataan & Persetujuan', f: [f('setuju', 'SETUJU – Saya bertanggung jawab bahwa data yang saya kirim adalah benar dan berlaku di muka hukum dan peraturan yang ada!', 'c')]}
   ]};
 })();

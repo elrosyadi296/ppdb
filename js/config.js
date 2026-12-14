@@ -8,9 +8,9 @@ window.CFG = {
   API: atob('Y2V4ZS9BVEppUWhYeXlOZ3N4Z05Vajk3REcxeHpPWWp1R2NRM1ZmaEtMU0RUWHlpbEtrTGg5THZvVDd6V1YxdFQwVm9jLTdhd2JjeWZLQS9zL3NvcmNhbS9tb2MuZWxnb29nLnRwaXJjcy8vOnNwdHRo').split('').reverse().join(''),
   TA: "2027/2028",
   CP: {
-    ra:  [{n: "Panitia RA Terpadu YAPIKA", hp: "6281332964445"}],
-    mi:  [{n: "Panitia MI NU YAPIKA",       hp: "6281332964445"}],
-    mts: [{n: "Panitia MTs YAPIKA",         hp: "6281332964445"}],
-    ma:  [{n: "Panitia MA YAPIKA",          hp: "6281332964445"}]
+    ra:  [{n: "Panitia RA Terpadu YAPIKA", hp: "6281398151347"}],
+    mi:  [{n: "Panitia MI NU YAPIKA",       hp: "6283123786869"}],
+    mts: [{n: "Panitia MTs YAPIKA",         hp: "6285875522018"}],
+    ma:  [{n: "Panitia MA YAPIKA",          hp: "6282132433797"}]
   }
 };
