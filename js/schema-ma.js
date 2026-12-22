@@ -1,21 +1,260 @@
 /* Skema form. Kolom di spreadsheet = nama field (k). Tambah/ubah field cukup di sini. */
 (function () {
-  const f = (k, l, t, o, opt) => ({k, l, t: t || 't', o, opt});
-  const N = n => Array.from({length:n},(_,i)=>String(i+1));
-  const JOB = ['Tidak Bekerja','Pensiunan','PNS','TNI/Polri','Guru/Dosen','Pegawai Swasta','Wiraswasta','Pengacara/Jaksa/Hakim/Notaris','Seniman/Pelukis/Artis/Sejenisnya','Dokter/Bidan/Perawat','Pilot/Pramugara','Pedagang','Petani/Peternak','Nelayan','Buruh (Tani/Bangunan/Pabrik)','Supir/Masinis/Kondektur','Politikus','Lainnya'];
-  const EDU = ['SD/MI','SMP/MTs','SMA/MA','D1','D2','D3','S1','S2'];
-  const INC = ['100.000 - 500.000','500.000 - 1.000.000','1.000.000 - 3.000.000','3.000.000 - 5.000.000','Lebih dari 5.000.000','Tidak berpenghasilan'];
-  const HID = ['Masih Hidup','Sudah Meninggal','Tidak Diketahui'];
-  window.SCHEMA = { title: 'Formulir Pendaftaran MA YAPIKA', sections: [
-    {t: 'Informasi Awal', f:[f('email','Email','e'),f('jenis','Jenis pendaftaran','r',['Siswa Baru','Siswa Pindahan'])]},
-    {t: 'Identitas Siswa Pindahan', show:d=>d.jenis==='Siswa Pindahan', f:[f('nama_asal','Nama sekolah asal'),f('alamat_asal','Alamat sekolah asal'),f('kelas_pindahan','Duduk di kelas','r',['10','11','12'])]},
-    {t: 'Identitas Calon Siswa Baru', f:[f('nama','Nama lengkap siswa'),f('tempat_lahir','Tempat lahir'),f('tgl_lahir','Tanggal lahir','d'),f('jk','Jenis kelamin','r',['Laki-Laki','Perempuan']),f('program','Program kelas','r',['Tahfidz','Regular']),f('anak_ke','Anak ke-','s',N(20)),f('jml_saudara','Jumlah saudara','s',N(20)),f('status_anak','Status anak','r',['Anak Kandung','Anak Tiri','Anak Asuh']),f('hobi','Hobi','r',['Kesenian','Olahraga','Membaca','Menulis','Traveling','Lainnya']),f('cita','Cita-cita','r',['PNS','TNI / Polri','Guru / Dosen','Dokter','Politikus','Wiraswasta','Seniman / Artis','Ilmuan','Agamawan','Lainnya']),f('nik','NIK siswa','n',16),f('nama_asal','Asal sekolah / madrasah'),f('pra_sekolah','PRA SEKOLAH','m',['Pernah PAUD','Pernah TK/RA']),f('nisn','NISN','n',10,1),f('alamat_asal','Alamat sekolah / madrasah asal','t',0,1)]},
-    {t: 'Tempat Tinggal', f:[f('status_tinggal','Status tempat tinggal','r',['Tinggal dengan Orang Tua/Wali','Ikut Saudara/Kerabat','Asrama Madrasah','Kontrak/Kost','Tinggal di Pesantren','Panti Asuhan','Rumah Singgah','Lainnya']),f('alamat','Alamat tempat tinggal'),f('desa','Desa'),f('kec','Kecamatan'),f('kab','Kabupaten'),f('prov','Provinsi'),f('transportasi','Transportasi ke MA YAPIKA','r',['Jalan Kaki','Sepeda','Sepeda Motor','Mobil Pribadi','Antar Jemput Sekolah','Angkutan Umum','Perahu/Sampan','Lainnya']),f('jarak','Jarak tempat tinggal','r',['kurang dari 5 Km','5 - 10 Km','11 - 20 Km','21 - 30 Km','lebih dari 30 Km']),f('waktu_tempuh','Waktu tempuh','r',['1 - 10 Menit','11 - 20 Menit','21 - 30 Menit','31 - 40 Menit','41 - 50 Menit','50 - 60 Menit','1 - 2 Jam','lebih dari 2 Jam']),f('santri','Mendaftar sebagai Santri Al-Istiqomah Tanjungsari','r',['Iya','Tidak']),f('hp_siswa','Nomor HP / WA siswa','p'),f('imunisasi','Vaksinasi / imunisasi','m',['Hepatitis B','BCG','DPT','Polio','Campak','Covid']),f('kodepos','Kode pos','n',0,1),f('no_kip','Nomor kartu KIP','t',0,1)]},
-    {t: 'Data Orang Tua', f:[f('ayah','Nama ayah kandung'),f('status_ayah','Status ayah','r',HID),f('kerja_ayah','Pekerjaan ayah','s',JOB),f('pend_ayah','Pendidikan terakhir ayah','s',EDU),f('hp_ayah','No. HP / WA ayah','p'),f('hasil_ayah','Penghasilan ayah per bulan','s',INC),f('ibu','Nama ibu kandung'),f('status_ibu','Status ibu','r',HID),f('kerja_ibu','Pekerjaan ibu','s',JOB),f('pend_ibu','Pendidikan terakhir ibu','s',EDU),f('hp_ibu','No. HP / WA ibu','p'),f('hasil_ibu','Penghasilan ibu per bulan','s',INC),f('wa_grup','No. WA grup SPMB','p')]},
-    {t: 'Dokumen & Bantuan Sosial', f:[f('no_kk','Nomor Kartu Keluarga','n',16,1),f('no_ktp_ayah','Nomor KTP ayah','n',16,1),f('no_ktp_ibu','Nomor KTP ibu','n',16,1),f('no_pkh','Nomor kartu PKH','t',0,1),f('no_kks','Nomor kartu KKS / KPS','t',0,1),f('no_kis','Nomor kartu KIS','t',0,1)]},
-    {t: 'Kebutuhan Khusus', f:[f('riwayat_sakit','Riwayat sakit','r',['Jantung','Asma','Maag/Tipes','Lainnya'],1),f('alergi','Riwayat alergi','x',0,1),f('operasi','Riwayat operasi','r',['Pernah','Tidak Pernah'],1),f('kebutuhan_khusus','Kebutuhan khusus','r',['Tidak ada','Tuna Netra','Tuna Rungu','Tuna Daksa','Tuna Grahita','Tuna Laras','Tuna Wicara','Lainnya'])]},
-    {t: 'Pendidikan Nonformal', f:[f('pendidikan_nonformal','Pernah mengikuti pendidikan nonformal','r',['IYA','TIDAK'])]},
-    {t: 'Informasi Pendidikan Nonformal', show:d=>d.pendidikan_nonformal==='IYA', f:[f('jenis_lembaga','Jenis lembaga','r',['TPQ / TPA','MADIN','Pondok Pesantren']),f('nama_lembaga','Nama lembaga'),f('rentang_tahun','Rentang tahun belajar'),f('frekuensi','Frekuensi kegiatan','r',['Setiap Hari','1x seminggu','2-3x seminggu','1x sebulan','Tidak Tentu']),f('alamat_lembaga','Alamat lembaga')]},
-    {t: 'Pernyataan & Persetujuan', f:[f('setuju','Saya menyatakan bahwa seluruh data yang diisi adalah benar dan sesuai dokumen asli.','c')]}
-  ]};
+  const f = (k, l, t, o, opt) => ({ k, l, t: t || "t", o, opt });
+  const N = (n) => Array.from({ length: n }, (_, i) => String(i + 1));
+  const JOB = [
+    "Tidak Bekerja",
+    "Pensiunan",
+    "PNS",
+    "TNI/Polri",
+    "Guru/Dosen",
+    "Pegawai Swasta",
+    "Wiraswasta",
+    "Pengacara/Jaksa/Hakim/Notaris",
+    "Seniman/Pelukis/Artis/Sejenisnya",
+    "Dokter/Bidan/Perawat",
+    "Pilot/Pramugara",
+    "Pedagang",
+    "Petani/Peternak",
+    "Nelayan",
+    "Buruh (Tani/Bangunan/Pabrik)",
+    "Supir/Masinis/Kondektur",
+    "Politikus",
+    "Lainnya",
+  ];
+  const EDU = ["SD/MI", "SMP/MTs", "SMA/MA", "D1", "D2", "D3", "S1", "S2"];
+  const INC = [
+    "100.000 - 500.000",
+    "500.000 - 1.000.000",
+    "1.000.000 - 3.000.000",
+    "3.000.000 - 5.000.000",
+    "Lebih dari 5.000.000",
+    "Tidak berpenghasilan",
+  ];
+  const HID = ["Masih Hidup", "Sudah Meninggal", "Tidak Diketahui"];
+  window.SCHEMA = {
+    title: "Formulir Pendaftaran MA YAPIKA",
+    sections: [
+      {
+        t: "Informasi Awal",
+        f: [
+          f("email", "Email", "e"),
+          f("jenis", "Jenis pendaftaran", "r", [
+            "Siswa Baru",
+            "Siswa Pindahan",
+          ]),
+        ],
+      },
+      {
+        t: "Identitas Siswa Pindahan",
+        show: (d) => d.jenis === "Siswa Pindahan",
+        f: [
+          f("nama_asal", "Nama sekolah asal"),
+          f("alamat_asal", "Alamat sekolah asal"),
+          f("kelas_pindahan", "Duduk di kelas", "r", ["10", "11", "12"]),
+        ],
+      },
+      {
+        t: "Identitas Calon Siswa Baru",
+        f: [
+          f("nama", "Nama lengkap siswa"),
+          f("tempat_lahir", "Tempat lahir"),
+          f("tgl_lahir", "Tanggal lahir", "d"),
+          f("jk", "Jenis kelamin", "r", ["Laki-Laki", "Perempuan"]),
+          f("program", "Program kelas", "r", ["Tahfidz", "Regular"]),
+          f("anak_ke", "Anak ke-", "s", N(20)),
+          f("jml_saudara", "Jumlah saudara", "s", N(20)),
+          f("status_anak", "Status anak", "r", [
+            "Anak Kandung",
+            "Anak Tiri",
+            "Anak Asuh",
+          ]),
+          f("hobi", "Hobi", "r", [
+            "Kesenian",
+            "Olahraga",
+            "Membaca",
+            "Menulis",
+            "Traveling",
+            "Lainnya",
+          ]),
+          f("cita", "Cita-cita", "r", [
+            "PNS",
+            "TNI / Polri",
+            "Guru / Dosen",
+            "Dokter",
+            "Politikus",
+            "Wiraswasta",
+            "Seniman / Artis",
+            "Ilmuan",
+            "Agamawan",
+            "Lainnya",
+          ]),
+          f("nik", "NIK siswa", "n", 16),
+          f("nama_asal", "Asal sekolah / madrasah"),
+          f("pra_sekolah", "PRA SEKOLAH", "m", ["Pernah PAUD", "Pernah TK/RA"]),
+          f("nisn", "NISN", "n", 10, 1),
+          f("alamat_asal", "Alamat sekolah / madrasah asal", "t", 0, 1),
+        ],
+      },
+      {
+        t: "Tempat Tinggal",
+        f: [
+          f("status_tinggal", "Status tempat tinggal", "r", [
+            "Tinggal dengan Orang Tua/Wali",
+            "Ikut Saudara/Kerabat",
+            "Asrama Madrasah",
+            "Kontrak/Kost",
+            "Tinggal di Pesantren",
+            "Panti Asuhan",
+            "Rumah Singgah",
+            "Lainnya",
+          ]),
+          f("alamat", "Alamat tempat tinggal"),
+          f("desa", "Desa"),
+          f("kec", "Kecamatan"),
+          f("kab", "Kabupaten"),
+          f("prov", "Provinsi"),
+          f("transportasi", "Transportasi ke MA YAPIKA", "r", [
+            "Jalan Kaki",
+            "Sepeda",
+            "Sepeda Motor",
+            "Mobil Pribadi",
+            "Antar Jemput Sekolah",
+            "Angkutan Umum",
+            "Perahu/Sampan",
+            "Lainnya",
+          ]),
+          f("jarak", "Jarak tempat tinggal", "r", [
+            "kurang dari 5 Km",
+            "5 - 10 Km",
+            "11 - 20 Km",
+            "21 - 30 Km",
+            "lebih dari 30 Km",
+          ]),
+          f("waktu_tempuh", "Waktu tempuh", "r", [
+            "1 - 10 Menit",
+            "11 - 20 Menit",
+            "21 - 30 Menit",
+            "31 - 40 Menit",
+            "41 - 50 Menit",
+            "50 - 60 Menit",
+            "1 - 2 Jam",
+            "lebih dari 2 Jam",
+          ]),
+          f(
+            "santri",
+            "Mendaftar sebagai Santri Al-Istiqomah Tanjungsari",
+            "r",
+            ["Iya", "Tidak"],
+          ),
+          f("hp_siswa", "Nomor HP / WA siswa", "p"),
+          f("imunisasi", "Vaksinasi / imunisasi", "m", [
+            "Hepatitis B",
+            "BCG",
+            "DPT",
+            "Polio",
+            "Campak",
+            "Covid",
+          ]),
+          f("kodepos", "Kode pos", "n", 0, 1),
+          f("no_kip", "Nomor kartu KIP", "t", 0, 1),
+        ],
+      },
+      {
+        t: "Data Orang Tua",
+        f: [
+          f("ayah", "Nama ayah kandung"),
+          f("status_ayah", "Status ayah", "r", HID),
+          f("kerja_ayah", "Pekerjaan ayah", "s", JOB),
+          f("pend_ayah", "Pendidikan terakhir ayah", "s", EDU),
+          f("hp_ayah", "No. HP / WA ayah", "p"),
+          f("hasil_ayah", "Penghasilan ayah per bulan", "s", INC),
+          f("ibu", "Nama ibu kandung"),
+          f("status_ibu", "Status ibu", "r", HID),
+          f("kerja_ibu", "Pekerjaan ibu", "s", JOB),
+          f("pend_ibu", "Pendidikan terakhir ibu", "s", EDU),
+          f("hp_ibu", "No. HP / WA ibu", "p"),
+          f("hasil_ibu", "Penghasilan ibu per bulan", "s", INC),
+          f("wa_grup", "No. WA grup SPMB", "p"),
+        ],
+      },
+      {
+        t: "Dokumen & Bantuan Sosial",
+        f: [
+          f("no_kk", "Nomor Kartu Keluarga", "n", 16, 1),
+          f("no_ktp_ayah", "Nomor KTP ayah", "n", 16, 1),
+          f("no_ktp_ibu", "Nomor KTP ibu", "n", 16, 1),
+          f("no_pkh", "Nomor kartu PKH", "t", 0, 1),
+          f("no_kks", "Nomor kartu KKS / KPS", "t", 0, 1),
+          f("no_kis", "Nomor kartu KIS", "t", 0, 1),
+        ],
+      },
+      {
+        t: "Kebutuhan Khusus",
+        f: [
+          f(
+            "riwayat_sakit",
+            "Riwayat sakit",
+            "r",
+            ["Jantung", "Asma", "Maag/Tipes", "Lainnya"],
+            1,
+          ),
+          f("alergi", "Riwayat alergi", "x", 0, 1),
+          f("operasi", "Riwayat operasi", "r", ["Pernah", "Tidak Pernah"], 1),
+          f("kebutuhan_khusus", "Kebutuhan khusus", "r", [
+            "Tidak ada",
+            "Tuna Netra",
+            "Tuna Rungu",
+            "Tuna Daksa",
+            "Tuna Grahita",
+            "Tuna Laras",
+            "Tuna Wicara",
+            "Lainnya",
+          ]),
+        ],
+      },
+      {
+        t: "Pendidikan Nonformal",
+        f: [
+          f(
+            "pendidikan_nonformal",
+            "Pernah mengikuti pendidikan nonformal",
+            "r",
+            ["IYA", "TIDAK"],
+          ),
+        ],
+      },
+      {
+        t: "Informasi Pendidikan Nonformal",
+        show: (d) => d.pendidikan_nonformal === "IYA",
+        f: [
+          f("jenis_lembaga", "Jenis lembaga", "r", [
+            "TPQ / TPA",
+            "MADIN",
+            "Pondok Pesantren",
+          ]),
+          f("nama_lembaga", "Nama lembaga"),
+          f("rentang_tahun", "Rentang tahun belajar"),
+          f("frekuensi", "Frekuensi kegiatan", "r", [
+            "Setiap Hari",
+            "1x seminggu",
+            "2-3x seminggu",
+            "1x sebulan",
+            "Tidak Tentu",
+          ]),
+          f("alamat_lembaga", "Alamat lembaga"),
+        ],
+      },
+      {
+        t: "Pernyataan & Persetujuan",
+        f: [
+          f(
+            "setuju",
+            "Saya menyatakan bahwa seluruh data yang diisi adalah benar dan sesuai dokumen asli.",
+            "c",
+          ),
+        ],
+      },
+    ],
+  };
 })();

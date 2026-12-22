@@ -1,19 +1,267 @@
 /* Skema form. Kolom di spreadsheet = nama field (k). Tambah/ubah field cukup di sini. */
 (function () {
-  const f = (k, l, t, o, opt) => ({k, l, t: t || 't', o, opt});
-  const N = n => Array.from({length:n}, (_,i)=>String(i+1));
-  const JOB = ['Tidak Bekerja','Pensiunan','PNS','TNI/Polri','Guru/Dosen','Karyawan Swasta','Wiraswasta/Pengusaha','Pedagang','Petani/Peternak','Nelayan','Buruh (Tani/Pabrik/Bangunan)','Sopir/Ojek/Kurir','Tenaga Medis','Lainnya','Ibu Rumah Tangga'];
-  const EDU = ['Tidak Sekolah','SD/MI','SMP/MTs','SMA/SMK/MA','D1/D2/D3','D4/S1','S2/S3'];
-  const INC = ['Tidak Berpenghasilan','Kurang dari Rp500.000','Rp500.000 - Rp999.999','Rp1.000.000 - Rp1.999.999','Rp2.000.000 - Rp4.999.999','Rp5.000.000 - Rp20.000.000','Lebih dari Rp20.000.000'];
-  const HID = ['Masih Hidup','Sudah Meninggal','Tidak Diketahui'];
-  window.SCHEMA = { title: 'Formulir Pendaftaran MI NU YAPIKA', sections: [
-    {t: 'Informasi Awal', f: [f('email','Email aktif','e'),f('jenis','Jenis pendaftaran','r',['Siswa Baru','Siswa Pindahan']),f('jalur','Jalur pendaftaran','r',['Domisili (Zonasi)','Afirmasi','Mutasi','Reguler / Umum'])]},
-    {t: 'Identitas Siswa Pindahan', show:d=>d.jenis==='Siswa Pindahan', f:[f('nama_asal','Nama SD / MI asal'),f('alamat_asal','Alamat SD / MI asal'),f('kelas_pindahan','Pindah ke kelas','r',['Kelas 1','Kelas 2','Kelas 3','Kelas 4','Kelas 5','Kelas 6']),f('alasan_pindah','Alasan pindah','x')]},
-    {t: 'Identitas Calon Siswa Baru', f:[f('nama','Nama lengkap siswa'),f('nik','NIK siswa','n',16),f('no_kk','Nomor Kartu Keluarga','n',16),f('tempat_lahir','Tempat lahir'),f('tgl_lahir','Tanggal lahir','d'),f('jk','Jenis kelamin','r',['Laki-Laki','Perempuan']),f('agama','Agama','s',['Islam','Kristen','Katolik','Hindu','Buddha','Khonghucu']),f('kewarganegaraan','Kewarganegaraan','r',['WNI','WNA']),f('anak_ke','Anak ke-', 's',N(20)),f('jml_saudara','Jumlah saudara kandung','s',['0'].concat(N(20))),f('status_anak','Status anak','r',['Anak Kandung','Anak Tiri','Anak Asuh']),f('pra_sekolah','Riwayat pra-sekolah','m',['Pernah PAUD / KB','Pernah TK / RA','Tidak Pernah PAUD / TK / RA']),f('nama_panggilan','Nama panggilan','t',0,1),f('nisn','NISN','n',10,1),f('nama_tk','Nama asal TK / RA / PAUD','t',0,1),f('alamat_tk','Alamat asal TK / RA / PAUD','t',0,1),f('seri_ijazah','Nomor seri ijazah / SKL TK / RA','t',0,1),f('hobi','Hobi','s',['Kesenian','Olahraga','Membaca','Menulis','Bermain / Eksplorasi','Lainnya'],1),f('cita','Cita-cita','s',['PNS','TNI / Polri','Guru / Dosen','Dokter / Tenaga Medis','Wiraswasta','Seniman / Artis','Ilmuwan','Agamawan','Lainnya'],1),f('tinggi','Tinggi badan (cm)','n',0,1),f('berat','Berat badan (kg)','n',0,1),f('lingkar_kepala','Lingkar kepala (cm)','n',0,1)]},
-    {t: 'Tempat Tinggal & Transportasi', f:[f('status_tinggal','Status tempat tinggal','r',['Tinggal dengan Orang Tua','Tinggal dengan Wali / Kerabat','Kontrak / Kost','Panti Asuhan / Yayasan','Asrama / Pesantren','Lainnya']),f('alamat','Alamat tempat tinggal'),f('desa','Desa / Kelurahan'),f('kec','Kecamatan'),f('kab','Kabupaten / Kota'),f('prov','Provinsi'),f('transportasi','Moda transportasi','r',['Jalan Kaki','Sepeda','Antar Jemput Sepeda Motor','Antar Jemput Mobil Pribadi','Angkutan Umum / Ojek','Antar Jemput Sekolah','Lainnya']),f('jarak','Jarak ke sekolah','r',['Kurang dari 1 Km','1 - 3 Km','3 - 5 Km','5 - 10 Km','Lebih dari 10 Km']),f('waktu_tempuh','Waktu tempuh','r',['1 - 10 Menit','11 - 20 Menit','21 - 30 Menit','31 - 60 Menit','Lebih dari 1 Jam']),f('kodepos','Kode pos','n',0,1),f('koordinat','Titik koordinat rumah','t',0,1)]},
-    {t: 'Data Orang Tua', f:[f('ayah','Nama ayah kandung'),f('nik_ayah','NIK ayah','n',16),f('tahun_lahir_ayah','Tahun lahir ayah','n',4),f('status_ayah','Status ayah','r',HID),f('pend_ayah','Pendidikan terakhir ayah','s',EDU),f('kerja_ayah','Pekerjaan utama ayah','s',JOB),f('hasil_ayah','Penghasilan ayah per bulan','s',INC),f('hp_ayah','No. HP ayah','p'),f('ibu','Nama ibu kandung'),f('nik_ibu','NIK ibu','n',16),f('tahun_lahir_ibu','Tahun lahir ibu','n',4),f('status_ibu','Status ibu','r',HID),f('pend_ibu','Pendidikan terakhir ibu','s',EDU),f('kerja_ibu','Pekerjaan utama ibu','s',JOB),f('hasil_ibu','Penghasilan ibu per bulan','s',INC),f('hp_ibu','No. HP ibu','p'),f('wa_grup','No. WhatsApp utama grup SPMB','p')]},
-    {t: 'Data Wali & Bantuan Sosial', f:[f('nama_wali','Nama wali','t',0,1),f('nik_wali','NIK wali','n',16,1),f('tahun_lahir_wali','Tahun lahir wali','n',4,1),f('pend_wali','Pendidikan wali','s',EDU,1),f('kerja_wali','Pekerjaan wali','s',JOB,1),f('hasil_wali','Penghasilan wali','s',INC,1),f('hp_wali','No. HP wali','p',0,1),f('no_kip','Nomor kartu KIP','t',0,1),f('no_pkh','Nomor kartu PKH','t',0,1),f('no_kks','Nomor kartu KKS / KPS','t',0,1),f('no_kis','Nomor kartu KIS / BPJS','t',0,1)]},
-    {t: 'Kesehatan & Kebutuhan Khusus', f:[f('kebutuhan_khusus','Kebutuhan khusus / disabilitas','r',['Tidak Ada','Tuna Netra','Tuna Rungu','Tuna Wicara','Tuna Daksa','Tuna Grahita','Tuna Laras','Kesulitan Belajar / Lamban Belajar','Autis / ADHD','Lainnya']),f('imunisasi','Riwayat imunisasi','m',['Hepatitis B','BCG','Polio','DPT-HB-Hib','Campak / MR'],1),f('riwayat_penyakit','Riwayat penyakit berat / bawaan','x',0,1),f('alergi','Riwayat alergi','x',0,1)]},
-    {t: 'Pernyataan & Persetujuan', f:[f('setuju','Saya menyatakan bahwa seluruh data yang diisi adalah benar dan sesuai dokumen asli.','c')]}
-  ]};
+  const f = (k, l, t, o, opt) => ({ k, l, t: t || "t", o, opt });
+  const N = (n) => Array.from({ length: n }, (_, i) => String(i + 1));
+  const JOB = [
+    "Tidak Bekerja",
+    "Pensiunan",
+    "PNS",
+    "TNI/Polri",
+    "Guru/Dosen",
+    "Karyawan Swasta",
+    "Wiraswasta/Pengusaha",
+    "Pedagang",
+    "Petani/Peternak",
+    "Nelayan",
+    "Buruh (Tani/Pabrik/Bangunan)",
+    "Sopir/Ojek/Kurir",
+    "Tenaga Medis",
+    "Lainnya",
+    "Ibu Rumah Tangga",
+  ];
+  const EDU = [
+    "Tidak Sekolah",
+    "SD/MI",
+    "SMP/MTs",
+    "SMA/SMK/MA",
+    "D1/D2/D3",
+    "D4/S1",
+    "S2/S3",
+  ];
+  const INC = [
+    "Tidak Berpenghasilan",
+    "Kurang dari Rp500.000",
+    "Rp500.000 - Rp999.999",
+    "Rp1.000.000 - Rp1.999.999",
+    "Rp2.000.000 - Rp4.999.999",
+    "Rp5.000.000 - Rp20.000.000",
+    "Lebih dari Rp20.000.000",
+  ];
+  const HID = ["Masih Hidup", "Sudah Meninggal", "Tidak Diketahui"];
+  window.SCHEMA = {
+    title: "Formulir Pendaftaran MI NU YAPIKA",
+    sections: [
+      {
+        t: "Informasi Awal",
+        f: [
+          f("email", "Email aktif", "e"),
+          f("jenis", "Jenis pendaftaran", "r", [
+            "Siswa Baru",
+            "Siswa Pindahan",
+          ]),
+          f("jalur", "Jalur pendaftaran", "r", [
+            "Domisili (Zonasi)",
+            "Afirmasi",
+            "Mutasi",
+            "Reguler / Umum",
+          ]),
+        ],
+      },
+      {
+        t: "Identitas Siswa Pindahan",
+        show: (d) => d.jenis === "Siswa Pindahan",
+        f: [
+          f("nama_asal", "Nama SD / MI asal"),
+          f("alamat_asal", "Alamat SD / MI asal"),
+          f("kelas_pindahan", "Pindah ke kelas", "r", [
+            "Kelas 1",
+            "Kelas 2",
+            "Kelas 3",
+            "Kelas 4",
+            "Kelas 5",
+            "Kelas 6",
+          ]),
+          f("alasan_pindah", "Alasan pindah", "x"),
+        ],
+      },
+      {
+        t: "Identitas Calon Siswa Baru",
+        f: [
+          f("nama", "Nama lengkap siswa"),
+          f("nik", "NIK siswa", "n", 16),
+          f("no_kk", "Nomor Kartu Keluarga", "n", 16),
+          f("tempat_lahir", "Tempat lahir"),
+          f("tgl_lahir", "Tanggal lahir", "d"),
+          f("jk", "Jenis kelamin", "r", ["Laki-Laki", "Perempuan"]),
+          f("agama", "Agama", "s", [
+            "Islam",
+            "Kristen",
+            "Katolik",
+            "Hindu",
+            "Buddha",
+            "Khonghucu",
+          ]),
+          f("kewarganegaraan", "Kewarganegaraan", "r", ["WNI", "WNA"]),
+          f("anak_ke", "Anak ke-", "s", N(20)),
+          f("jml_saudara", "Jumlah saudara kandung", "s", ["0"].concat(N(20))),
+          f("status_anak", "Status anak", "r", [
+            "Anak Kandung",
+            "Anak Tiri",
+            "Anak Asuh",
+          ]),
+          f("pra_sekolah", "Riwayat pra-sekolah", "m", [
+            "Pernah PAUD / KB",
+            "Pernah TK / RA",
+            "Tidak Pernah PAUD / TK / RA",
+          ]),
+          f("nama_panggilan", "Nama panggilan", "t", 0, 1),
+          f("nisn", "NISN", "n", 10, 1),
+          f("nama_tk", "Nama asal TK / RA / PAUD", "t", 0, 1),
+          f("alamat_tk", "Alamat asal TK / RA / PAUD", "t", 0, 1),
+          f("seri_ijazah", "Nomor seri ijazah / SKL TK / RA", "t", 0, 1),
+          f(
+            "hobi",
+            "Hobi",
+            "s",
+            [
+              "Kesenian",
+              "Olahraga",
+              "Membaca",
+              "Menulis",
+              "Bermain / Eksplorasi",
+              "Lainnya",
+            ],
+            1,
+          ),
+          f(
+            "cita",
+            "Cita-cita",
+            "s",
+            [
+              "PNS",
+              "TNI / Polri",
+              "Guru / Dosen",
+              "Dokter / Tenaga Medis",
+              "Wiraswasta",
+              "Seniman / Artis",
+              "Ilmuwan",
+              "Agamawan",
+              "Lainnya",
+            ],
+            1,
+          ),
+          f("tinggi", "Tinggi badan (cm)", "n", 0, 1),
+          f("berat", "Berat badan (kg)", "n", 0, 1),
+          f("lingkar_kepala", "Lingkar kepala (cm)", "n", 0, 1),
+        ],
+      },
+      {
+        t: "Tempat Tinggal & Transportasi",
+        f: [
+          f("status_tinggal", "Status tempat tinggal", "r", [
+            "Tinggal dengan Orang Tua",
+            "Tinggal dengan Wali / Kerabat",
+            "Kontrak / Kost",
+            "Panti Asuhan / Yayasan",
+            "Asrama / Pesantren",
+            "Lainnya",
+          ]),
+          f("alamat", "Alamat tempat tinggal"),
+          f("desa", "Desa / Kelurahan"),
+          f("kec", "Kecamatan"),
+          f("kab", "Kabupaten / Kota"),
+          f("prov", "Provinsi"),
+          f("transportasi", "Moda transportasi", "r", [
+            "Jalan Kaki",
+            "Sepeda",
+            "Antar Jemput Sepeda Motor",
+            "Antar Jemput Mobil Pribadi",
+            "Angkutan Umum / Ojek",
+            "Antar Jemput Sekolah",
+            "Lainnya",
+          ]),
+          f("jarak", "Jarak ke sekolah", "r", [
+            "Kurang dari 1 Km",
+            "1 - 3 Km",
+            "3 - 5 Km",
+            "5 - 10 Km",
+            "Lebih dari 10 Km",
+          ]),
+          f("waktu_tempuh", "Waktu tempuh", "r", [
+            "1 - 10 Menit",
+            "11 - 20 Menit",
+            "21 - 30 Menit",
+            "31 - 60 Menit",
+            "Lebih dari 1 Jam",
+          ]),
+          f("kodepos", "Kode pos", "n", 0, 1),
+          f("koordinat", "Titik koordinat rumah", "t", 0, 1),
+        ],
+      },
+      {
+        t: "Data Orang Tua",
+        f: [
+          f("ayah", "Nama ayah kandung"),
+          f("nik_ayah", "NIK ayah", "n", 16),
+          f("tahun_lahir_ayah", "Tahun lahir ayah", "n", 4),
+          f("status_ayah", "Status ayah", "r", HID),
+          f("pend_ayah", "Pendidikan terakhir ayah", "s", EDU),
+          f("kerja_ayah", "Pekerjaan utama ayah", "s", JOB),
+          f("hasil_ayah", "Penghasilan ayah per bulan", "s", INC),
+          f("hp_ayah", "No. HP ayah", "p"),
+          f("ibu", "Nama ibu kandung"),
+          f("nik_ibu", "NIK ibu", "n", 16),
+          f("tahun_lahir_ibu", "Tahun lahir ibu", "n", 4),
+          f("status_ibu", "Status ibu", "r", HID),
+          f("pend_ibu", "Pendidikan terakhir ibu", "s", EDU),
+          f("kerja_ibu", "Pekerjaan utama ibu", "s", JOB),
+          f("hasil_ibu", "Penghasilan ibu per bulan", "s", INC),
+          f("hp_ibu", "No. HP ibu", "p"),
+          f("wa_grup", "No. WhatsApp utama grup SPMB", "p"),
+        ],
+      },
+      {
+        t: "Data Wali & Bantuan Sosial",
+        f: [
+          f("nama_wali", "Nama wali", "t", 0, 1),
+          f("nik_wali", "NIK wali", "n", 16, 1),
+          f("tahun_lahir_wali", "Tahun lahir wali", "n", 4, 1),
+          f("pend_wali", "Pendidikan wali", "s", EDU, 1),
+          f("kerja_wali", "Pekerjaan wali", "s", JOB, 1),
+          f("hasil_wali", "Penghasilan wali", "s", INC, 1),
+          f("hp_wali", "No. HP wali", "p", 0, 1),
+          f("no_kip", "Nomor kartu KIP", "t", 0, 1),
+          f("no_pkh", "Nomor kartu PKH", "t", 0, 1),
+          f("no_kks", "Nomor kartu KKS / KPS", "t", 0, 1),
+          f("no_kis", "Nomor kartu KIS / BPJS", "t", 0, 1),
+        ],
+      },
+      {
+        t: "Kesehatan & Kebutuhan Khusus",
+        f: [
+          f("kebutuhan_khusus", "Kebutuhan khusus / disabilitas", "r", [
+            "Tidak Ada",
+            "Tuna Netra",
+            "Tuna Rungu",
+            "Tuna Wicara",
+            "Tuna Daksa",
+            "Tuna Grahita",
+            "Tuna Laras",
+            "Kesulitan Belajar / Lamban Belajar",
+            "Autis / ADHD",
+            "Lainnya",
+          ]),
+          f(
+            "imunisasi",
+            "Riwayat imunisasi",
+            "m",
+            ["Hepatitis B", "BCG", "Polio", "DPT-HB-Hib", "Campak / MR"],
+            1,
+          ),
+          f("riwayat_penyakit", "Riwayat penyakit berat / bawaan", "x", 0, 1),
+          f("alergi", "Riwayat alergi", "x", 0, 1),
+        ],
+      },
+      {
+        t: "Pernyataan & Persetujuan",
+        f: [
+          f(
+            "setuju",
+            "Saya menyatakan bahwa seluruh data yang diisi adalah benar dan sesuai dokumen asli.",
+            "c",
+          ),
+        ],
+      },
+    ],
+  };
 })();
